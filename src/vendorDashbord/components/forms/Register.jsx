@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { API_URL } from '../../data/apiPath';
 
-const Register = () => {
+const Register = ({showLoginHandler}) => {
   const [username, setUserName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -23,6 +23,7 @@ const Register = () => {
         setEmail("");
         setPassword("");
         alert("vendor register successfully")
+        showLoginHandler()
       }
     } catch (error) {
       console.log("registration failed", error);
