@@ -318,9 +318,14 @@ const AddFirm = () => {
         setRegion([]);
         setOffer("");
         setFile(null);
-      } else if (data.message === "vendor can have only one firm") {
+      } 
+      else if (data.message === "vendor can have only one firm") {
         alert("Vendor can have only one firm");
       }
+      console.log("this is firm id",data.firmId);
+
+      const mango = data.firmId;
+      localStorage.setItem('firmId',mango)
     } catch (error) {
       console.error("Failed to add firm", error);
       alert("Error while adding firm");

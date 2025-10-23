@@ -19,6 +19,19 @@ const Login = ({showWelcomeHandler}) => {
         localStorage.setItem('loginToken', data.token)
         showWelcomeHandler()
       }
+
+      // **************
+      const vendorId = data.vendorId
+      console.log("checking for vendorId",vendorId)
+      const vendorResponse = await fetch(`${API_URL}vendor/single-vendor/${vendorId}`)
+      const vendorData = await vendorResponse.json();
+      if(vendorResponse.ok){
+        const vendorFirmId = vendorData.vendorFirmId;
+        console.log("checking for firmId",vendorFirmId);
+        localStorage.setItem('firmId', vendorFirmId)
+      }
+      // **************
+
     } catch (error) {
       console.error(error);
     }
